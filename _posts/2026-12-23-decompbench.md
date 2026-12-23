@@ -30,7 +30,7 @@ When it comes to models, everything starts and ends with data. Garbage in, garba
 
 Points 2 and 3 sound like the same thing. Here's a small example of why I ended up separating the two.
 
-The first binary in the bench has a function that decodes a varint. It returns the number of bytes it consumed, or 0 if it failed. There's exactly one place in the entire program that calls this function, and [this is what it does with the return value](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p00_calib/src/main.c).
+The first binary in the bench has a function that decodes a varint. It returns the number of bytes it consumed, or 0 if it failed. There's exactly one place in the entire program that calls this function, and [this is what it does with the return value](https://github.com/barakinio/decompbench/blob/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p00_calib/src/main.c).
 
 ```c
 used = calib_varint_decode(buf, m, &val);
@@ -52,16 +52,16 @@ So I had DeepSeek V4.1 Flash 1214 Free generate ten small C programs for this be
 
 | Binary | What it does | What I wanted to see the model recover |
 |---|---|---|
-| [calib](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p00_calib/src) | Takes a hex string, decodes a varint and hashes the input | The sanity check. Can it even get the constants and the error cases right? |
-| [wire](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p01_wire/src) | Encodes and decodes a binary message format | Flags packed into a byte, variable length fields, a CRC and all the ways a packet can be malformed |
-| [vm](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p02_vm/src) | Assembles and executes a little stack-based VM with 30 opcodes | The instruction set, dispatch loop, stack, locals, calls and jumps |
-| [crypt](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p03_crypt/src) | Implements a toy block cipher and modular exponentiation | What the compiler did to arithmetic on integers wider than a register |
-| [obj](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p04_obj/src) | Implements a small object system in C | Handwritten vtables, indirect calls, reference counting and objects that hold other objects |
-| [exc](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p05_exc/src) | Evaluates expressions and reports where an error occurred | `setjmp` / `longjmp`, Windows SEH and a rather unpleasant way of handling a bad memory access |
-| [sched](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p06_sched/src) | Schedules tasks on Windows fibers and prints a trace | Priorities, tasks going to sleep and execution resuming in a different fiber |
-| [gc](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p07_gc/src) | Allocates objects, links them together and runs a mark-and-sweep garbage collector | Which pointers keep an object alive, including when the objects point at each other |
-| [dsp](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p08_dsp/src) | Runs FIR and IIR filters and an FFT | Fixed-point math, signed shifts, rounding and saturation |
-| [pack](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p09_pack/src) | Compresses and decompresses a stream of bytes | LZ matching, canonical Huffman codes and reading and writing individual bits |
+| [calib](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p00_calib/src) | Takes a hex string, decodes a varint and hashes the input | The sanity check. Can it even get the constants and the error cases right? |
+| [wire](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p01_wire/src) | Encodes and decodes a binary message format | Flags packed into a byte, variable length fields, a CRC and all the ways a packet can be malformed |
+| [vm](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p02_vm/src) | Assembles and executes a little stack-based VM with 30 opcodes | The instruction set, dispatch loop, stack, locals, calls and jumps |
+| [crypt](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p03_crypt/src) | Implements a toy block cipher and modular exponentiation | What the compiler did to arithmetic on integers wider than a register |
+| [obj](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p04_obj/src) | Implements a small object system in C | Handwritten vtables, indirect calls, reference counting and objects that hold other objects |
+| [exc](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p05_exc/src) | Evaluates expressions and reports where an error occurred | `setjmp` / `longjmp`, Windows SEH and a rather unpleasant way of handling a bad memory access |
+| [sched](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p06_sched/src) | Schedules tasks on Windows fibers and prints a trace | Priorities, tasks going to sleep and execution resuming in a different fiber |
+| [gc](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p07_gc/src) | Allocates objects, links them together and runs a mark-and-sweep garbage collector | Which pointers keep an object alive, including when the objects point at each other |
+| [dsp](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p08_dsp/src) | Runs FIR and IIR filters and an FFT | Fixed-point math, signed shifts, rounding and saturation |
+| [pack](https://github.com/barakinio/decompbench/tree/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p09_pack/src) | Compresses and decompresses a stream of bytes | LZ matching, canonical Huffman codes and reading and writing individual bits |
 
 Now, anyone who's ever pressed F5 on a debug build and then on the release build of the same code knows how different the two can look. So I compiled each of these five times using MSVC 14.50 for Windows x64.
 
@@ -156,7 +156,7 @@ For most of these I count how many times a particular feature occurs on each sid
 
 Guessing that I called a variable `i` doesn't earn you points.
 
-I'm ranking the models by structural similarity. I can measure it even if the code doesn't compile. A score of 75% doesn't mean the model passed 75% of the tests or recovered 75% of the original lines of code. [Here's the scorer](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/harness/structure.py) if you want to argue with the weights.
+I'm ranking the models by structural similarity. I can measure it even if the code doesn't compile. A score of 75% doesn't mean the model passed 75% of the tests or recovered 75% of the original lines of code. [Here's the scorer](https://github.com/barakinio/decompbench/blob/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/harness/structure.py) if you want to argue with the weights.
 
 ## How well do IDA and Ghidra do on their own?
 
@@ -236,9 +236,9 @@ Bits 0, 43 and 45 are set. That's the null terminator, `+` and `-`. Two of the t
 
 The other two are Sol, on the expression evaluator. They get the right error but report the wrong position for it. The original tests had already caught both.
 
-My favorite example is [obj](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p04_obj/src/core.c). Gemini beat Opus on every single build of this program, with both decompilers. On average it scored 78.43% vs. 67.61% for Opus and 60.94% for Sol.
+My favorite example is [obj](https://github.com/barakinio/decompbench/blob/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/programs/p04_obj/src/core.c). Gemini beat Opus on every single build of this program, with both decompilers. On average it scored 78.43% vs. 67.61% for Opus and 60.94% for Sol.
 
-Take the first answer from each model on [B0 with IDA](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/prompts/p04_obj/B0/ida.md). All three figured out that there's a vtable, a reference count and a pointer to the object's state. That's already pretty useful. Now look at how you create an object.
+Take the first answer from each model on [B0 with IDA](https://github.com/barakinio/decompbench/blob/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/prompts/p04_obj/B0/ida.md). All three figured out that there's a vtable, a reference count and a pointer to the object's state. That's already pretty useful. Now look at how you create an object.
 
 ```c
 /* Original, signatures only */
@@ -273,7 +273,7 @@ for (i = 0; i < n; ++i) { /* ... */ }
 
 I went looking for the first form in the original programs. Zero. A simple pattern matched it in about 3% of Opus's loops, 72% of Sol's and 81% of Gemini's.
 
-So in that draft, Opus was getting points for sharing a habit with the original author. I took copies of the sources and the answers, moved those declarations outside the loop and [scored the code again](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/loop-style.json).
+So in that draft, Opus was getting points for sharing a habit with the original author. I took copies of the sources and the answers, moved those declarations outside the loop and [scored the code again](https://github.com/barakinio/decompbench/blob/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/results/loop-style.json).
 
 | | Sol | Gemini | Opus |
 |---|---:|---:|---:|
@@ -299,7 +299,7 @@ So, am I going to switch the model in my RE system based on a tenth of a point? 
 
 ## Final notes
 
-I put the [prompts, reference sources, test cases and scoring harness](https://github.com/barakinio/decompbench) together so you can run this against your own model. You don't need a copy of IDA or Ghidra to do it. The similarity score only needs Python. The pass/fail tests need MSVC on Windows, and they run whatever the model wrote, so use a VM you can throw away. It's all under the MIT license. [Here are the individual scores](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/attempts.json) if you just want to play around with the numbers. The 900 answers themselves aren't in the repo, so you can't check the bits of model code I quoted against it.
+I put the [prompts, reference sources, test cases and scoring harness](https://github.com/barakinio/decompbench) together so you can run this against your own model. You don't need a copy of IDA or Ghidra to do it. The similarity score only needs Python. The pass/fail tests need MSVC on Windows, and they run whatever the model wrote, so use a VM you can throw away. It's all under the MIT license. [Here are the individual scores](https://github.com/barakinio/decompbench/blob/c37fb2211a8d1d84aa2a9907c9c0f0a8a409081a/results/attempts.json) if you just want to play around with the numbers. The 900 answers themselves aren't in the repo, so you can't check the bits of model code I quoted against it.
 
 This is v1, and ten small C programs only get you so far. Here's what I'd like to add in v2:
 
