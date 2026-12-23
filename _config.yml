@@ -21,3 +21,5 @@ defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}
 exclude: [README.md, Gemfile, Gemfile.lock]
+webmaster_verifications:
+  google: 241q0M7041ycUCKus79QUjnVMJJOtGjTd47fNN4piy4
