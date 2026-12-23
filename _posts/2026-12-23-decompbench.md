@@ -1,6 +1,7 @@
 ---
 title: Benchmarking LLM understanding of decompilation
 description: I gave three LLMs the decompiler output of ten small C programs and asked for the source code back. Gemini and Opus tie for first, Sol trails.
+cover: /assets/decompbench/scores.png
 image:
   path: /assets/decompbench/card.png
   width: 1200

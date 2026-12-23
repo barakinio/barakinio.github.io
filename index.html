@@ -1,13 +1,13 @@
 ---
 layout: default
 ---
-<main class="home">
-<h1>{{ site.title }}</h1>
-<p>{{ site.description }} I’m also on <a href="https://github.com/barakinio">GitHub</a>, <a href="https://www.linkedin.com/in/barak-shefer/">LinkedIn</a> and <a href="https://x.com/Barakinio">X</a>.</p>
 <ul class="posts">
 {% for post in site.posts %}
-  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time> <a href="{{ post.url }}">{{ post.title }}</a></li>
+  <li>
+    <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+    <p>{{ post.description }}</p>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+    {% if post.cover %}<img src="{{ post.cover }}" alt="{{ post.image.alt }}">{% endif %}
+  </li>
 {% endfor %}
 </ul>
-<p><a href="/feed.xml">RSS</a></p>
-</main>
