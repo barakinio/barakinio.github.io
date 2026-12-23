@@ -207,7 +207,7 @@ Gemini won three of the five categories. Opus made up the difference on control 
 
 The last two rows matter too. Each model ran in a different harness, and not all at the same reasoning effort. This compares three setups, not just three models.
 
-![Mean structural similarity by program. Gemini leads clearly on the object system, garbage collector and DSP, and by a hair on the wire format. Opus leads on the other six.](/assets/decompbench/programs.svg)
+![Mean structural similarity by program. Gemini leads clearly on the object system, garbage collector and DSP, and by a hair on the wire format. Opus leads on the other six.](/assets/decompbench/programs.png)
 
 Four answers out of 900 failed a test, and two of those are worth a look. Both are Opus, on the `/O2` build of the VM from IDA. The original assembler refuses numbers that start with a sign:
 
