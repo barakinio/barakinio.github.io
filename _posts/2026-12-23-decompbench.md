@@ -1,5 +1,5 @@
 ---
-title: Benchmarking LLM understanding of decompilation
+title: Can LLMs turn decompiler output back into source code?
 description: I gave three LLMs the decompiler output of ten small C programs and asked for the source code back. Gemini and Opus tie for first, Sol trails.
 cover: /assets/decompbench/scores.png
 image:
@@ -14,7 +14,7 @@ image:
 ![DecompBench scores](/assets/decompbench/scores.png)
 
 Anyone who's been around the RE scene knows how much the landscape has changed over the past few years. From IDA-MCP and AI assisted reverse engineering, to full-on agentic AI systems that reverse complete binaries. As someone who created such a system himself, I admit that with each model release, the urge to switch to the newer, shinier model is strong.
-However, relying on the published benchmarks to choose a model for RE work is... optimistic. We already know how much the labs overfit for the benches, that they suffer from data leakage, and so on. The best benchmark is the one you created yourself - which tests on your own data and on your own workflows. But to those who just want a quick answer on which model is king when it comes to understanding decompilation, I made this benchmark.
+However, relying on the published benchmarks to choose a model for RE work is... optimistic. We already know how much the labs overfit for the benches, that they suffer from data leakage, and so on. The best benchmark is the one you created yourself - which tests on your own data and on your own workflows. But to those who just want a quick answer on which model is king when it comes to turning decompilation back into source code, I made this benchmark.
 
 ## The data
 
