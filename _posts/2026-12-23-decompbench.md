@@ -9,7 +9,7 @@ image:
   alt: Bar chart of structural similarity to the original C. Gemini 4 Neon 76.4%, Claude Opus 5.6 76.3%, GPT-6.2 Sol 67.3%.
 ---
 
-**TL;DR:** Gemini and Opus tie for first, Sol trails, and almost every answer worked.
+**TL;DR:** Gemini and Opus tie for first, and Sol trails.
 
 ![DecompBench scores](/assets/decompbench/scores.png)
 
