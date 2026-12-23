@@ -20,13 +20,11 @@ However, relying on the published benchmarks to choose a model for RE work is...
 
 When it comes to models, everything starts and begins with data. Garbage in, garbage out, as they say. The idea of the benchmark is to take source code, compile it, decompile it, give that to an LLM and see how closely it can recreate the source code. But for that we need:
 
-A. challenging source code that will not be trivial to recreate from decompilation
+1. challenging source code that will not be trivial to recreate from decompilation
+2. a way to tell if the code the LLM spat out actually works
+3. a way to tell if it recreated the code we gave the compiler in the first place
 
-B. a way to tell if the code the LLM spat out actually works
-
-C. a way to tell if it recreated the code we gave the compiler in the first place
-
-B and C sound like the same thing. Here's a small example of why I ended up separating the two.
+Points 2 and 3 sound like the same thing. Here's a small example of why I ended up separating the two.
 
 The first binary in the bench has a function that decodes a varint. It returns the number of bytes it consumed, or 0 if it failed. There's exactly one place in the entire program that calls this function, and [this is what it does with the return value](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p00_calib/src/main.c).
 

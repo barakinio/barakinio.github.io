@@ -28,6 +28,8 @@ h1{font-size:clamp(2.1rem,4vw,2.8rem);font-weight:800;line-height:1.05;margin:0 
 h2{font-size:1.9rem;font-weight:800;line-height:1.15;margin:4rem 0 .9rem}
 h3{font-size:1.3rem;font-weight:700;margin:2.5rem 0 .5rem}
 p{margin:0 0 1.2rem;max-width:42rem}
+main ol{margin:-.5rem 0 1.2rem;padding-left:2.5rem;max-width:42rem}
+main ol li{margin:.2rem 0;padding-left:.25rem}
 time{color:var(--muted)}
 .date{margin-bottom:2.25rem}
 
