@@ -3,13 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f3d4c">
 {% seo %}
 {% feed_meta %}
-<link rel="icon" href="data:,">
-<link rel="preload" href="/assets/fonts/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/main.css">
 </head>
-<body>
+<body class="{{ page.layout }}">
+<header class="side"><div>
+  <a class="name" href="/">{{ site.title }}</a>
+  <p>{{ site.description }}</p>
+  <nav class="links" aria-label="Elsewhere">
+    <a href="https://github.com/barakinio">GitHub</a>
+    <a href="https://www.linkedin.com/in/barak-shefer/">LinkedIn</a>
+    <a href="https://x.com/Barakinio">X</a>
+    <a href="/feed.xml">RSS</a>
+  </nav>
+  {% if page.layout == "post" %}{% assign parts = content | split: '<h2 id="' %}{% if parts.size > 2 %}
+  <nav class="toc" aria-label="In this article">
+    {% for part in parts offset: 1 %}{% assign id = part | split: '"' | first %}{% assign rest = part | split: '</h2>' | first %}{% assign skip = id | append: '">' %}
+    <a href="#{{ id }}">{{ rest | remove_first: skip }}</a>
+    {% endfor %}
+  </nav>{% endif %}{% endif %}
+</div></header>
+<main>
 {{ content }}
+</main>
+{% if page.layout == "post" %}<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc a')];
+  const heads = links.map(a => document.getElementById(a.hash.slice(1)));
+  const mark = () => {
+    let at = -1;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) at = i; });
+    links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script>{% endif %}
 </body>
 </html>

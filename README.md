@@ -8,6 +8,7 @@ To add a post, create `_posts/YYYY-MM-DD-short-name.md`. It appears at `/short-n
 ---
 title: The title
 description: One or two sentences. Shown on the home page and in link previews.
+cover: /assets/short-name/chart.png     # optional, shown on the home page
 image:
   path: /assets/short-name/card.png   # 1200 x 630
   width: 1200
