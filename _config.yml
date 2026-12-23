@@ -1,0 +1,23 @@
+title: Barak Shefer
+description: Notes on reverse engineering and LLMs.
+url: https://barakinio.github.io
+lang: en
+theme: null
+permalink: /:title/
+author:
+  name: Barak Shefer
+  twitter: Barakinio
+twitter:
+  username: Barakinio
+  card: summary_large_image
+social:
+  name: Barak Shefer
+  links:
+    - https://github.com/barakinio
+    - https://www.linkedin.com/in/barak-shefer/
+    - https://x.com/Barakinio
+plugins: [jekyll-seo-tag, jekyll-feed, jekyll-sitemap]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+exclude: [README.md, Gemfile, Gemfile.lock]

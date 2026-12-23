@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="630" viewBox="0 0 960 630" role="img" aria-labelledby="title desc">
+<title id="title">Structural similarity by program</title>
+<desc id="desc">Mean structural similarity across five builds, two decompilers and three attempts. Gemini 4 Neon leads on wire format, object system, garbage collector, signal processing. Claude Opus 5.6 leads on calibration, virtual machine, toy cipher, exceptions, scheduler, compression.</desc>
+<rect width="960" height="630" fill="#faf9f5"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#172b37">
+<text x="32" y="45" fill="#172b37" font-size="28" text-anchor="start" font-weight="650">How closely did each model recover the original C?</text>
+<text x="32" y="78" fill="#516474" font-size="17" text-anchor="start" font-weight="400">Mean structural similarity across 30 reconstructions per program and model</text>
+<text x="32" y="119" fill="#172b37" font-size="14" text-anchor="start" font-weight="700">PROGRAM</text>
+<text x="760" y="119" fill="#1f6fb5" font-size="14" text-anchor="end" font-weight="700">SOL</text>
+<text x="850" y="119" fill="#00704f" font-size="14" text-anchor="end" font-weight="700">GEMINI</text>
+<text x="928" y="119" fill="#a33a12" font-size="14" text-anchor="end" font-weight="700">OPUS</text>
+<text x="221.0" y="119" fill="#516474" font-size="14" text-anchor="middle" font-weight="400">50%</text>
+<path d="M221.0 134V560" stroke="#d8deda"/>
+<text x="336.0" y="119" fill="#516474" font-size="14" text-anchor="middle" font-weight="400">60%</text>
+<path d="M336.0 134V560" stroke="#d8deda"/>
+<text x="451.0" y="119" fill="#516474" font-size="14" text-anchor="middle" font-weight="400">70%</text>
+<path d="M451.0 134V560" stroke="#d8deda"/>
+<text x="566.0" y="119" fill="#516474" font-size="14" text-anchor="middle" font-weight="400">80%</text>
+<path d="M566.0 134V560" stroke="#d8deda"/>
+<text x="681.0" y="119" fill="#516474" font-size="14" text-anchor="middle" font-weight="400">90%</text>
+<path d="M681.0 134V560" stroke="#d8deda"/>
+<text x="32" y="162" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Calibration</text>
+<path d="M562.1 156H670.2" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="562.1" cy="156" r="6" fill="#1f6fb5"/>
+<rect x="664.7" y="150.5" width="11" height="11" fill="#a33a12"/>
+<path d="M580.8 149l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="162" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">79.7</text>
+<text x="850" y="162" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">81.3</text>
+<text x="928" y="162" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">89.1</text>
+<text x="32" y="204" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Wire format</text>
+<path d="M439.4 198H509.1" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="439.4" cy="198" r="6" fill="#1f6fb5"/>
+<rect x="503.2" y="192.5" width="11" height="11" fill="#a33a12"/>
+<path d="M509.1 191l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="204" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">69.0</text>
+<text x="850" y="204" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">75.1</text>
+<text x="928" y="204" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">75.0</text>
+<text x="32" y="246" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Virtual machine</text>
+<path d="M380.3 240H465.3" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="380.3" cy="240" r="6" fill="#1f6fb5"/>
+<rect x="459.8" y="234.5" width="11" height="11" fill="#a33a12"/>
+<path d="M445.3 233l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="246" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">63.8</text>
+<text x="850" y="246" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">69.5</text>
+<text x="928" y="246" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">71.2</text>
+<text x="32" y="288" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Toy cipher</text>
+<path d="M414.6 282H517.9" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="414.6" cy="282" r="6" fill="#1f6fb5"/>
+<rect x="512.4" y="276.5" width="11" height="11" fill="#a33a12"/>
+<path d="M462.0 275l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="288" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">66.8</text>
+<text x="850" y="288" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">71.0</text>
+<text x="928" y="288" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">75.8</text>
+<text x="32" y="330" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Object system</text>
+<path d="M346.8 324H547.9" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="346.8" cy="324" r="6" fill="#1f6fb5"/>
+<rect x="418.1" y="318.5" width="11" height="11" fill="#a33a12"/>
+<path d="M547.9 317l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="330" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">60.9</text>
+<text x="850" y="330" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">78.4</text>
+<text x="928" y="330" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">67.6</text>
+<text x="32" y="372" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Exceptions</text>
+<path d="M441.8 366H561.7" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="441.8" cy="366" r="6" fill="#1f6fb5"/>
+<rect x="556.2" y="360.5" width="11" height="11" fill="#a33a12"/>
+<path d="M527.8 359l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="372" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">69.2</text>
+<text x="850" y="372" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">76.7</text>
+<text x="928" y="372" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">79.6</text>
+<text x="32" y="414" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Scheduler</text>
+<path d="M445.1 408H540.4" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="445.1" cy="408" r="6" fill="#1f6fb5"/>
+<rect x="534.9" y="402.5" width="11" height="11" fill="#a33a12"/>
+<path d="M534.6 401l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="414" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">69.5</text>
+<text x="850" y="414" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">77.3</text>
+<text x="928" y="414" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">77.8</text>
+<text x="32" y="456" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Garbage collector</text>
+<path d="M301.6 450H506.4" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="301.6" cy="450" r="6" fill="#1f6fb5"/>
+<rect x="449.2" y="444.5" width="11" height="11" fill="#a33a12"/>
+<path d="M506.4 443l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="456" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">57.0</text>
+<text x="850" y="456" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">74.8</text>
+<text x="928" y="456" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">70.3</text>
+<text x="32" y="498" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Signal processing</text>
+<path d="M434.3 492H573.0" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="434.3" cy="492" r="6" fill="#1f6fb5"/>
+<rect x="493.9" y="486.5" width="11" height="11" fill="#a33a12"/>
+<path d="M573.0 485l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="498" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">68.5</text>
+<text x="850" y="498" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">80.6</text>
+<text x="928" y="498" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">74.2</text>
+<text x="32" y="540" fill="#172b37" font-size="17" text-anchor="start" font-weight="400">Compression</text>
+<path d="M436.3 534H593.4" stroke="#a7b6b8" stroke-width="3"/>
+<circle cx="436.3" cy="534" r="6" fill="#1f6fb5"/>
+<rect x="587.9" y="528.5" width="11" height="11" fill="#a33a12"/>
+<path d="M561.7 527l7 7 -7 7 -7 -7Z" fill="#00704f"/>
+<text x="760" y="540" fill="#1f6fb5" font-size="17" text-anchor="end" font-weight="600">68.7</text>
+<text x="850" y="540" fill="#00704f" font-size="17" text-anchor="end" font-weight="600">79.6</text>
+<text x="928" y="540" fill="#a33a12" font-size="17" text-anchor="end" font-weight="600">82.4</text>
+<text x="32" y="599" fill="#516474" font-size="15" text-anchor="start" font-weight="400">DecompBench v1     /     Circles show GPT-6.2 Sol. Diamonds show Gemini 4 Neon. Squares show Claude Opus 5.6.</text>
+</g></svg>
