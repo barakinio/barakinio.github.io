@@ -33,6 +33,7 @@ main ol li{margin:.2rem 0;padding-left:.25rem}
 time{color:var(--muted)}
 .date{margin-bottom:2.25rem}
 
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 img{display:block;width:100%;height:auto;margin:2rem 0}
 code{font:.9em AtkinsonMono,Consolas,monospace;background:var(--code);padding:.08em .28em}
 pre{margin:1.75rem 0;padding:1.1rem 1.25rem;background:var(--code);border-left:4px solid var(--side);overflow-x:auto;line-height:1.5}

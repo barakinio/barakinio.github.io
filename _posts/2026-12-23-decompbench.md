@@ -2,6 +2,7 @@
 title: Can LLMs turn decompiler output back into source code?
 description: I gave three LLMs the decompiler output of ten small C programs and asked for the source code back. Gemini and Opus tie for first, Sol trails.
 cover: /assets/decompbench/scores.png
+cover_phone: /assets/decompbench/scores-phone.png
 image:
   path: /assets/decompbench/card.png
   width: 1200
@@ -11,18 +12,21 @@ image:
 
 **TL;DR:** Gemini and Opus tie for first, and Sol trails.
 
-![DecompBench scores](/assets/decompbench/scores.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="/assets/decompbench/scores-phone.png" width="1080" height="1233">
+  <img src="/assets/decompbench/scores.png" width="1808" height="840" alt="Bar chart of structural similarity to the original C. Gemini 4 Neon 76.4%, Claude Opus 5.6 76.3%, GPT-6.2 Sol 67.3%, IDA output with no model 40.6%, Ghidra output with no model 34.7%. The average wrong program gets 42.0%.">
+</picture>
 
-Anyone who's been around the RE scene knows how much the landscape has changed over the past few years. From IDA-MCP and AI assisted reverse engineering, to full-on agentic AI systems that reverse complete binaries. As someone who created such a system himself, I admit that with each model release, the urge to switch to the newer, shinier model is strong.
-However, relying on the published benchmarks to choose a model for RE work is... optimistic. We already know how much the labs overfit for the benches, that they suffer from data leakage, and so on. The best benchmark is the one you created yourself - which tests on your own data and on your own workflows. But to those who just want a quick answer on which model is king when it comes to turning decompilation back into source code, I made this benchmark.
+Anyone who's been around the RE scene knows how much the landscape has changed over the past few years. From IDA-MCP and AI-assisted reverse engineering, to full-on agentic AI systems that reverse complete binaries. As someone who created such a system himself, I admit that with each model release, the urge to switch to the newer, shinier model is strong.
+However, relying on the published benchmarks to choose a model for RE work is... optimistic. Everyone already knows how much the labs overfit to the benches, that the benches suffer from data leakage, and so on. The best benchmark is the one you created yourself - which tests on your own data and on your own workflows. But for those who just want a quick answer on which model is king when it comes to turning decompilation back into source code, I made this benchmark.
 
 ## The data
 
-When it comes to models, everything starts and begins with data. Garbage in, garbage out, as they say. The idea of the benchmark is to take source code, compile it, decompile it, give that to an LLM and see how closely it can recreate the source code. But for that we need:
+When it comes to models, everything starts and ends with data. Garbage in, garbage out, as they say. The idea of the benchmark is to take source code, compile it, decompile it, give that to an LLM and see how closely it can recreate the source code. But for that I need:
 
 1. challenging source code that will not be trivial to recreate from decompilation
 2. a way to tell if the code the LLM spat out actually works
-3. a way to tell if it recreated the code we gave the compiler in the first place
+3. a way to tell if it recreated the code I gave the compiler in the first place
 
 Points 2 and 3 sound like the same thing. Here's a small example of why I ended up separating the two.
 
@@ -36,11 +40,11 @@ if (used == 0) {
 }
 ```
 
-In one of its answers, Sol decided the return type was a `bool`. Did it get it wrong? Well, if you asked me what the function returns, yes. If you ran the two executables side by side, good luck figuring it out. The only function that calls the decoder, `main()`, checks whether it succeeded and ignores the byte count.
+In two of its answers, Sol decided the return type was a `bool`. Did it get it wrong? Well, if you asked me what the function returns, yes. If you ran the two executables side by side, good luck figuring it out. The only function that calls the decoder, `main()`, checks whether it succeeded and ignores the byte count.
 
 And this is the easy binary.
 
-## What did we compile?
+## What did I compile?
 
 I could've taken a few open source projects off GitHub and compiled those. The problem is that if a model recognizes a piece of code and can reproduce the rest of the file from memory, then the whole point of making this bench goes away.
 
@@ -48,7 +52,7 @@ So I had DeepSeek V4.1 Flash 1214 Free generate ten small C programs for this be
 
 | Binary | What it does | What I wanted to see the model recover |
 |---|---|---|
-| [calib](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p00_calib/src) | Takes a hex string, decodes a varint and hashes the input | The sanity check. Can we even get the constants and the error cases right? |
+| [calib](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p00_calib/src) | Takes a hex string, decodes a varint and hashes the input | The sanity check. Can it even get the constants and the error cases right? |
 | [wire](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p01_wire/src) | Encodes and decodes a binary message format | Flags packed into a byte, variable length fields, a CRC and all the ways a packet can be malformed |
 | [vm](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p02_vm/src) | Assembles and executes a little stack-based VM with 30 opcodes | The instruction set, dispatch loop, stack, locals, calls and jumps |
 | [crypt](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p03_crypt/src) | Implements a toy block cipher and modular exponentiation | What the compiler did to arithmetic on integers wider than a register |
@@ -59,25 +63,25 @@ So I had DeepSeek V4.1 Flash 1214 Free generate ten small C programs for this be
 | [dsp](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p08_dsp/src) | Runs FIR and IIR filters and an FFT | Fixed-point math, signed shifts, rounding and saturation |
 | [pack](https://github.com/barakinio/decompbench/tree/e6d43d4d1c931e47033f57a323d97b4b637f5e63/programs/p09_pack/src) | Compresses and decompresses a stream of bytes | LZ matching, canonical Huffman codes and reading and writing individual bits |
 
-Now, anyone who's ever pressed F5 on a debug build and then on the release build of the same code knows how different the two can look. So we compiled each of these five times using MSVC 14.50 for Windows x64.
+Now, anyone who's ever pressed F5 on a debug build and then on the release build of the same code knows how different the two can look. So I compiled each of these five times using MSVC 14.50 for Windows x64.
 
 | Build | What changed |
 |---|---|
-| B0 | Debug build, optimizations off (`/Od`). We also used this build to generate the expected outputs. |
+| B0 | Debug build, optimizations off (`/Od`). I also used this build to generate the expected outputs. |
 | B1 | Optimizations on (`/O2`), with debug information generated. |
 | B2 | Same optimization level, without generating the debug information. |
 | B3 | Whole-program optimization and link-time code generation. The linker can throw away unused code and fold identical functions together. |
 | B4 | B3 with additional hardening, including stack cookies and Control Flow Guard. |
 
-Before anyone asks, no, we didn't let the decompilers load the PDB :) We made a temporary copy of each PE and zeroed out the debug directory before handing it to either decompiler. B1 and B2 are therefore a much less interesting comparison than handing one tool a PDB and seeing how well it does against the other one. For most programs the two listings come out nearly identical, so think of this as closer to four builds than five.
+Before anyone asks, no, I didn't let the decompilers load the PDB :) I made a temporary copy of each PE and zeroed out the debug directory before handing it to either decompiler. B1 and B2 are therefore a much less interesting comparison than handing one tool a PDB and seeing how well it does against the other one. For most programs the two listings come out nearly identical, so think of this as closer to four builds than five.
 
-We now had 50 binaries. We ran each one through IDA Pro 9.5 with Hex-Rays using `idalib`, and through Ghidra 11.4.2 using its headless analyzer. We exported the pseudo-C for the whole program. That's 100 inputs, but still only ten different programs.
+I now had 50 binaries. I ran each one through IDA Pro 9.5 with Hex-Rays using `idalib`, and through Ghidra 11.4.2 using its headless analyzer. I exported the pseudo-C for the whole program. That's 100 inputs, but still only ten different programs.
 
 ## What do you actually give the LLM?
 
 What went into the actual run was the full decompilation from one decompiler, a short description of how to invoke the program and what its inputs, outputs and exit codes look like, and some additional information extracted from the PE. This included the imports, sections, short strings, hex dumps with addresses, possible pointers to strings and some disassembly around calls that looked like they used format strings.
 
-Here's a bit of what we gave the model for the unoptimized VM build from IDA. The full prompt is 2,469 lines long, so I've skipped a few :)
+Here's a bit of what I gave the model for the unoptimized VM build from IDA. The full prompt is 2,469 lines long, so I've skipped a few :)
 
 ```text
 Reconstruct the complete C source code of the program so that it behaves
@@ -124,35 +128,35 @@ The instructions were to return a single C11 file that compiles with MSVC x64 an
 
 ## How do you grade a decompilation?
 
-Remember the varint decoder? We grade each answer twice.
+Remember the varint decoder? I grade each answer twice.
 
-**Does it work?** We compile it with MSVC and feed it the same inputs we gave the original. The exit code and every byte of stdout have to match on every test. We had 439 hand-picked cases across the ten programs and another 10,000 fuzz cases per program. The fuzzer repeats itself, so depending on the program that's between 6,911 and 9,970 distinct inputs.
+**Does it work?** I compile it with MSVC and feed it the same inputs I gave the original. The exit code and every byte of stdout have to match on every test. I had 439 hand-picked cases across the ten programs and another 10,000 fuzz cases per program. The fuzzer repeats itself, so depending on the program that's between 6,911 and 9,970 distinct inputs.
 
-Passing all of that means the tests didn't find a difference. It doesn't mean there isn't one. To see what could slip through, we planted bugs in the original programs and ran the tests again. These three passed every one of those cases:
+Passing all of that means the tests didn't find a difference. It doesn't mean there isn't one. To see what could slip through, I planted bugs in the original programs and ran the tests again. These three passed every one of those cases:
 
 - The VM's stack limit is off by one.
 - The VM's assembler gets jump targets above 255 wrong.
 - `release` in the object system accepts extra arguments it should reject.
 
-The assembler tests also never used `push16` or `dup`. So we wrote another 2,481 cases that go after the limits, the error paths and the instructions we'd missed, and ran all 900 answers through them. That caught two answers that had passed everything before. I'll get to those.
+The assembler tests also never used `push16` or `dup`. So I wrote another 2,481 cases that go after the limits, the error paths and the instructions I'd missed, and ran all 900 answers through them. That caught two answers that had passed everything before. I'll get to those.
 
-**Did we get our code back?** This is where returning a `bool` instead of a byte count can cost you points. We parse the original C and the model's answer with Tree-sitter, score five things and take a weighted average.
+**Did I get my code back?** This is where returning a `bool` instead of a byte count can cost you points. I parse the original C and the model's answer with Tree-sitter, score five things and take a weighted average.
 
-| What we compare | Weight | Roughly what we're looking for |
+| What I compare | Weight | Roughly what I'm looking for |
 |---|---:|---|
-| Syntax tree | 30% | Do the expressions and statements have the same shape? Can we match up the functions? |
+| Syntax tree | 30% | Do the expressions and statements have the same shape? Can the functions be matched up? |
 | Control flow | 25% | Where are the branches, loops and returns, and how are they connected? |
 | Local data flow | 15% | Where does a value come from and how is it used later in the function? |
 | Types | 15% | What do the arguments, return values, local declarations and struct fields look like? |
-| Constants | 15% | Did we get the literals back? If it's a lookup table, are neighboring values still next to each other? |
+| Constants | 15% | Did the literals come back? If it's a lookup table, are neighboring values still next to each other? |
 
-Before scoring, we rewrite both sides so that two habits don't matter: whether a loop variable is declared inside the `for`, and whether functions have prototypes. More on why in a minute.
+Before scoring, I rewrite both sides so that two habits don't matter: whether a loop variable is declared inside the `for`, and whether functions have prototypes. More on why in a minute.
 
-For most of these we count how many times a particular feature occurs on each side and look at the overlap. If the original has four instances of something and you have six, you get credit for four. We also compare functions individually for part of the syntax score. Doing everything per function would be a great way of penalizing a model for the compiler's decision to inline a function.
+For most of these I count how many times a particular feature occurs on each side and look at the overlap. If the original has four instances of something and you have six, you get credit for four. I also compare functions individually for part of the syntax score. Doing everything per function would be a great way of penalizing a model for the compiler's decision to inline a function.
 
 Guessing that I called a variable `i` doesn't earn you points.
 
-I'm ranking the models by structural similarity. We can measure it even if the code doesn't compile. A score of 75% doesn't mean the model passed 75% of the tests or recovered 75% of the original lines of code. [Here's the scorer](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/harness/structure.py) if you want to argue with the weights.
+I'm ranking the models by structural similarity. I can measure it even if the code doesn't compile. A score of 75% doesn't mean the model passed 75% of the tests or recovered 75% of the original lines of code. [Here's the scorer](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/harness/structure.py) if you want to argue with the weights.
 
 ## How well do IDA and Ghidra do on their own?
 
@@ -160,9 +164,9 @@ This seemed like a reasonable question to ask before going any further. So I fed
 
 I immediately ran into another issue. I was comparing a tiny varint decoder to a listing containing, among other things, a good chunk of the Microsoft C runtime. The LLM was free to throw all of that away.
 
-We relinked the original object files with a linker map, verified that the addresses and bytes in the code section matched the original, and used the map to pick out the functions belonging to our program. We kept the decompiler's output for those functions as is. The models never got the map, the original names or the filtered listing.
+I relinked the original object files with a linker map, verified that the addresses and bytes in the code section matched the original, and used the map to pick out the functions belonging to my program. I kept the decompiler's output for those functions as is. The models never got the map, the original names or the filtered listing.
 
-| What we scored | IDA | Ghidra |
+| What I scored | IDA | Ghidra |
 |---|---:|---:|
 | Everything the decompiler exported | 35.97% | 23.35% |
 | Just the application functions | 40.64% | 34.74% |
@@ -178,7 +182,7 @@ Would I choose an RE tool based on this table? No. For starters, I'm feeding IDA
 
 There's one more number you need before looking at the models. What do you get for handing in the wrong program entirely?
 
-We took each of the ten originals and scored it as if it were an answer for each of the other nine. The average was **42.0%**. The garbage collector gets 62.7% as an answer for the object system. Sol's actual answers for the object system average 60.94%.
+I took each of the ten originals and scored it as if it were an answer for each of the other nine. The average was **42.0%**. The garbage collector gets 62.7% as an answer for the object system. Sol's actual answers for the object system average 60.94%.
 
 So zero is not where this scale starts. Small C programs have a lot in common to begin with, and these ten were all written by the same model, which probably pushes the number up further. A 75% is a lot better than a wrong answer, but it's not three quarters of the way from nothing to perfect.
 
@@ -206,9 +210,12 @@ Gemini won three of the five categories. Opus made up the difference on control 
 
 The last two rows matter too. Each model ran in a different harness, and not all at the same reasoning effort. This compares three setups, not just three models.
 
-![Mean structural similarity by program. Gemini leads clearly on the object system, garbage collector and DSP, and by a hair on the wire format. Opus leads on the other six.](/assets/decompbench/programs.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="/assets/decompbench/programs-phone.png" width="1080" height="2061">
+  <img src="/assets/decompbench/programs.png" width="1808" height="1260" alt="Mean structural similarity by program. Gemini leads clearly on the object system, garbage collector and DSP, and by a hair on the wire format. Opus leads on the other six.">
+</picture>
 
-Four answers out of 900 failed a test, and two of those are worth a look. Both are Opus, on the `/O2` build of the VM from IDA. The original assembler refuses numbers that start with a sign:
+Four answers out of 900 failed a test, and two of those are worth a look. Both are Opus, on the B1 build of the VM from IDA. The original assembler refuses numbers that start with a sign:
 
 ```c
 if (s[0] == '\0' || s[0] == '-' || s[0] == '+') return 0;
@@ -266,7 +273,7 @@ for (i = 0; i < n; ++i) { /* ... */ }
 
 I went looking for the first form in the original programs. Zero. A simple pattern matched it in about 3% of Opus's loops, 72% of Sol's and 81% of Gemini's.
 
-So in that draft, Opus was getting points for sharing a habit with the original author. We took copies of the sources and the answers, moved those declarations outside the loop and [scored the code again](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/loop-style.json).
+So in that draft, Opus was getting points for sharing a habit with the original author. I took copies of the sources and the answers, moved those declarations outside the loop and [scored the code again](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/loop-style.json).
 
 | | Sol | Gemini | Opus |
 |---|---:|---:|---:|
@@ -275,14 +282,14 @@ So in that draft, Opus was getting points for sharing a habit with the original 
 
 **The gap between Opus and Gemini went from 2.60 points to 0.44.** Just by changing where you declare a variable.
 
-That was a quick regex, but it was enough to convince me the scorer was wrong. So we fixed it properly. The scorer now moves loop declarations and drops prototypes on both sides before comparing anything, and we regraded all 900 answers. Nobody got a second attempt.
+That was a quick regex, but it was enough to convince me the scorer was wrong. So I fixed it properly. The scorer now moves loop declarations and drops prototypes on both sides before comparing anything, and I regraded all 900 answers. Nobody got a second attempt.
 
 | | Sol | Gemini | Opus |
 |---|---:|---:|---:|
 | Early draft of the scorer | 64.98% | 73.19% | 75.78% |
 | Fixed scorer, the official result | 67.32% | 76.42% | 76.31% |
 
-The compiled code is still exactly what the model wrote. We only rewrite the text we score. Other habits still count for something, so don't read too much into small differences.
+The compiled code is still exactly what the model wrote. I only rewrite the text I score. Other habits still count for something, so don't read too much into small differences.
 
 And who picked the coding conventions in the original programs? DeepSeek did. That's something I'd want to know before looking at a DeepSeek score on this particular dataset.
 
@@ -290,4 +297,4 @@ There's also the small matter of having ten programs. Compiling the same ten pro
 
 So, am I going to switch the model in my RE system based on a tenth of a point? I'd start by looking at which of these binaries actually resembles the stuff I'm working on. If most of my day involved recovering object layouts and figuring out indirect calls, I'd be a lot more interested in what happened on `obj` than in who won the varint decoder.
 
-I put the [prompts, reference sources, test cases and scoring harness](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/README.md) together so you can run this against your own model. You don't need a copy of IDA or Ghidra to do it. [Here are the individual scores](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/attempts.json) if you just want to play around with the numbers.
+I put the [prompts, reference sources, test cases and scoring harness](https://github.com/barakinio/decompbench) together so you can run this against your own model. You don't need a copy of IDA or Ghidra to do it. The similarity score only needs Python. The pass/fail tests need MSVC on Windows, and they run whatever the model wrote, so use a VM you can throw away. It's all under the MIT license. [Here are the individual scores](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/attempts.json) if you just want to play around with the numbers. The 900 answers themselves aren't in the repo, so you can't check the bits of model code I quoted against it.

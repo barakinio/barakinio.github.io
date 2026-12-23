@@ -1,13 +1,19 @@
 ---
 layout: default
+image:
+  path: /assets/home-card.png
+  width: 1200
+  height: 630
+  alt: Barak Shefer. Notes on reverse engineering and LLMs.
 ---
+<h1 class="hidden">Posts</h1>
 <ul class="posts">
 {% for post in site.posts %}
   <li>
     <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
     <p>{{ post.description }}</p>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-    {% if post.cover %}<img src="{{ post.cover }}" alt="{{ post.image.alt }}">{% endif %}
+    {% if post.cover %}<picture>{% if post.cover_phone %}<source media="(max-width: 600px)" srcset="{{ post.cover_phone }}">{% endif %}<img src="{{ post.cover }}" alt="{{ post.image.alt }}"></picture>{% endif %}
   </li>
 {% endfor %}
 </ul>
