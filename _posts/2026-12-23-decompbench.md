@@ -297,4 +297,14 @@ There's also the small matter of having ten programs. Compiling the same ten pro
 
 So, am I going to switch the model in my RE system based on a tenth of a point? I'd start by looking at which of these binaries actually resembles the stuff I'm working on. If most of my day involved recovering object layouts and figuring out indirect calls, I'd be a lot more interested in what happened on `obj` than in who won the varint decoder.
 
+## Final notes
+
 I put the [prompts, reference sources, test cases and scoring harness](https://github.com/barakinio/decompbench) together so you can run this against your own model. You don't need a copy of IDA or Ghidra to do it. The similarity score only needs Python. The pass/fail tests need MSVC on Windows, and they run whatever the model wrote, so use a VM you can throw away. It's all under the MIT license. [Here are the individual scores](https://github.com/barakinio/decompbench/blob/e6d43d4d1c931e47033f57a323d97b4b637f5e63/results/attempts.json) if you just want to play around with the numbers. The 900 answers themselves aren't in the repo, so you can't check the bits of model code I quoted against it.
+
+This is v1, and ten small C programs only get you so far. Here's what I'd like to add in v2:
+
+- **More complex binaries.** Bigger programs, with more functions that depend on each other.
+- **Obfuscation.** Control flow flattening, opaque predicates, encrypted strings and the rest of the stuff that makes you sigh when you open a binary.
+- **LLVM.** Everything here was compiled with MSVC. I want to see what changes when the same source goes through Clang.
+- **More languages and architectures.** C++ and Rust, and ARM64 next to x64.
+- **The same setup for every model.** One harness and one reasoning effort, so the comparison is only about the model.
