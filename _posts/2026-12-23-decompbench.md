@@ -194,13 +194,13 @@ Each model got three shots at each of the 100 prompts, starting fresh every time
 
 | | Sol | Gemini | Opus |
 |---|---:|---:|---:|
-| **Structural similarity** | **67.32%** | **76.42%** | **76.31%** |
-| Syntax tree | 62.53% | 74.14% | 71.55% |
-| Control flow | 70.37% | 72.93% | 77.41% |
-| Local data flow | 57.54% | 65.07% | 69.31% |
-| Types | 69.95% | 85.64% | 81.65% |
-| Constants | 79.00% | 88.96% | 85.64% |
-| Passed every test | 298/300 | 300/300 | 298/300 |
+| Structural similarity | 67.32% | **76.42%** | **76.31%** |
+| Syntax tree | 62.53% | **74.14%** | 71.55% |
+| Control flow | 70.37% | 72.93% | **77.41%** |
+| Local data flow | 57.54% | 65.07% | **69.31%** |
+| Types | 69.95% | **85.64%** | 81.65% |
+| Constants | 79.00% | **88.96%** | 85.64% |
+| Passed every test | 298/300 | **300/300** | 298/300 |
 | Harness | Codex CLI | Hermes subagents | Claude Code subagents |
 | Reasoning effort | High | High | Medium |
 
